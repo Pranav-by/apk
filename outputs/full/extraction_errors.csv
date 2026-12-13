@@ -1,0 +1,35 @@
+sample_id,module,error
+d3a68c178f821939,manifest,ValueError: End of central directory record (EOCD) signature not found
+d3a68c178f821939,certificate,ValueError: End of central directory record (EOCD) signature not found
+d3a68c178f821939,media,BadZipFile: File is not a zip file
+d3a68c178f821939,native_embedded,BadZipFile: File is not a zip file
+d3a68c178f821939,dex_structure,BadZipFile: File is not a zip file
+e616cd2eaa720dbf,manifest,ValueError: End of central directory record (EOCD) signature not found
+e616cd2eaa720dbf,certificate,ValueError: End of central directory record (EOCD) signature not found
+e616cd2eaa720dbf,media,BadZipFile: File is not a zip file
+e616cd2eaa720dbf,native_embedded,BadZipFile: File is not a zip file
+e616cd2eaa720dbf,dex_structure,BadZipFile: File is not a zip file
+f30a89d3bb045e4a,manifest,ValueError: End of central directory record (EOCD) signature not found
+f30a89d3bb045e4a,certificate,ValueError: End of central directory record (EOCD) signature not found
+f30a89d3bb045e4a,media,BadZipFile: File is not a zip file
+f30a89d3bb045e4a,native_embedded,BadZipFile: File is not a zip file
+f30a89d3bb045e4a,dex_structure,BadZipFile: File is not a zip file
+7effe28b4ff8674a,certificate,ValueError: X.509 Name objects may not contain the replacement character
+6e132a278d020641,manifest,ValueError: End of central directory record (EOCD) signature not found
+6e132a278d020641,certificate,ValueError: End of central directory record (EOCD) signature not found
+6e132a278d020641,media,BadZipFile: File is not a zip file
+6e132a278d020641,native_embedded,BadZipFile: File is not a zip file
+6e132a278d020641,dex_structure,BadZipFile: File is not a zip file
+ebaf6a9bcd6d751a,manifest,ValueError: End of central directory record (EOCD) signature not found
+ebaf6a9bcd6d751a,certificate,ValueError: End of central directory record (EOCD) signature not found
+ebaf6a9bcd6d751a,media,BadZipFile: File is not a zip file
+ebaf6a9bcd6d751a,native_embedded,BadZipFile: File is not a zip file
+ebaf6a9bcd6d751a,dex_structure,BadZipFile: File is not a zip file
+65bd557b3abd33a2,manifest,ManifestError: AndroidManifest.xml is None
+65bd557b3abd33a2,certificate,error: unpack requires a buffer of 4 bytes
+65bd557b3abd33a2,media,BadZipFile: File is not a zip file
+65bd557b3abd33a2,native_embedded,BadZipFile: File is not a zip file
+65bd557b3abd33a2,dex_structure,BadZipFile: File is not a zip file
+31d5268e3b8b1afb,certificate,ValueError: X.509 Name objects may not contain the replacement character
+c8bfa6288d3486d2,certificate,ValueError: X.509 Name objects may not contain the replacement character
+a82f7ea7e0780065,dex_structure,DexParseError: Invalid DEX magic: b'\x00\x00\x00\x00'

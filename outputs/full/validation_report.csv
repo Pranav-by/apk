@@ -1,0 +1,8 @@
+check_name,status,details
+row_count_parity,PASS,"inventory=1869, master=1869, raw=1869"
+sample_id_unique_and_consistent,PASS,"unique_master=1869, match_inv=True, match_raw=True"
+sha256_consistency,PASS,checked=1869 rows
+required_columns_present,PASS,missing=[]
+label_validity,PASS,"labels=[0, 1]"
+manifest_failure_produces_nan,PASS,failed_manifest_rows=6
+dex_failure_produces_nan,PASS,failed_dex_rows=7

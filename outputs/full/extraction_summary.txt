@@ -1,0 +1,12 @@
+Task 4F: Final Canonical Static Feature Dataset Summary
+========================================================
+Total unique APKs:       1869
+Benign / Malware:        1041 / 828
+Final status counts:     {'ok': 1859, 'failed': 6, 'partial': 4}
+By label & status:       {(0, 'ok'): 1034, (0, 'failed'): 6, (0, 'partial'): 1, (1, 'ok'): 825, (1, 'partial'): 3}
+Recovered records used:  84
+Module success counts:   {'manifest_parse_ok': 1863, 'dex_parse_ok': 1862, 'cert_parse_ok': 1860, 'media_parse_ok': 1863, 'native_parse_ok': 1863}
+Canonical error rows:    34
+Validator passed:        True
+Master CSV shape:        (1869, 83)
+Raw CSV shape:           (1869, 22)
