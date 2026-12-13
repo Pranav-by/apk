@@ -1,7 +1,0 @@
-android_version,benign_count,malware_count,total,benign_pct_within_ver,malware_pct_within_ver,benign_min_sdk_median,malware_min_sdk_median,benign_target_sdk_median,malware_target_sdk_median
-Android12,153,336,489,31.29,68.71,21.0,21.0,31.0,31.0
-Android12L,174,127,301,57.81,42.19,21.0,21.0,32.0,32.0
-Android13,178,217,395,45.06,54.94,21.0,21.0,33.0,33.0
-Android14,173,73,246,70.33,29.67,23.0,23.0,34.0,34.0
-Android15,186,60,246,75.61,24.39,24.0,24.0,35.0,35.0
-Android16,177,15,192,92.19,7.81,24.0,24.0,36.0,36.0

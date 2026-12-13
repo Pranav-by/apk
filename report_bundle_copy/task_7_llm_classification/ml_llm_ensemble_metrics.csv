@@ -1,6 +1,0 @@
-model,subset,n,accuracy,precision,malware_recall,f1_score,roc_auc,pr_auc,tn,fp,fn,tp
-"ML: LightGBM (Config B, thr=0.325)",All 278,278,0.6619,0.5904,0.7903,0.6759,0.7709,0.7452,86,68,26,98
-LLM Jury: Majority Vote (Qwen+Llama+Mistral),All 278,278,0.518,0.4709,0.6532,0.5473,0.5357,0.4662,63,91,43,81
-LLM Jury: Mean Probability >= 0.50,All 278,278,0.518,0.4709,0.6532,0.5473,0.5357,0.4662,63,91,43,81
-Hybrid: ML + (Qwen/Mistral on borderline 0.25-0.45),All 278,278,0.6691,0.5964,0.7984,0.6828,0.7709,0.7452,87,67,25,99
-"LLM Jury (No-Llama): Mean(Qwen, Mistral) >= 0.50",All 278,278,0.5216,0.4667,0.5081,0.4865,0.5357,0.4665,82,72,61,63
