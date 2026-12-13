@@ -1,4 +1,6 @@
-# `src/` — Static Feature Extraction & Pipeline Code
+# `01_feature_extraction/` — Static Feature Extraction & Pipeline Code
+
+*(Renamed from `src/`)*
 
 Core Python source code for APK inventory, static feature extraction, timeout recovery, validation, and ML/audit utilities.
 
