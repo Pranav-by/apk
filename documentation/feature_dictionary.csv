@@ -1,0 +1,85 @@
+feature_name,category,description,data_type,extraction_source,extraction_method,CIC_mapping,feature_role,priority,missing_value_policy,limitations
+sample_id,Metadata,Deterministic record ID from normalized relative_apk_path,str,Pipeline,sha256(relative_apk_path)[:16],None,Metadata,High,Never missing,Identifier only
+duplicate_group,Metadata,Content duplicate group ID (sha256[:16]),str,File bytes,sha256[:16],None,Metadata,High,Empty on read error,Groups identical APK contents
+apk_filename,Metadata,APK filename,str,Filesystem,os.path.basename,None,Metadata,High,Never missing,Identifier only
+relative_apk_path,Metadata,Path relative to project root,str,Filesystem,os.path.relpath,None,Metadata,High,Never missing,Leaks class/OS folder
+sha256,Metadata,Full lowercase SHA-256 hex digest,str,File bytes,8MB streaming hashlib.sha256,Col 0 (Benign),Metadata,High,Empty on read error,Identifier only
+label,Metadata,Target class (0=benign 1=malware),int,Filesystem,0 if b/ else 1,Class label,Metadata,High,Never missing,Target variable
+android_version,Metadata,Android OS folder (Android12..Android16),categorical,Filesystem,Subfolder name,None,Audit-only,High,Never missing,Imbalanced in malware set
+extraction_status,Metadata,Overall status (ok/partial/failed/timeout),categorical,Pipeline,Module aggregation,None,Audit-only,High,Never missing,Tracks failures
+manifest_parse_ok,Metadata,Whether AndroidManifest.xml parsed cleanly,boolean,Manifest,Try/except around APK/XML,None,Audit-only,High,False on error,Distinguishes failure from 0
+dex_parse_ok,Metadata,Whether DEX binary parsing succeeded,boolean,DEX,Try/except around DEX parser,None,Audit-only,High,False on error,Packed/corrupt DEX may fail
+cert_parse_ok,Metadata,Whether certificate parsing succeeded,boolean,Certificate,Try/except around get_certificates,None,Audit-only,Medium,False on error,Unsigned APKs still True
+package_name,A. CIC-Compatible,Manifest package attribute,str,Manifest,apk.get_package(),1. Package Name,Metadata,High,NULL if parse fails,Identifier only
+num_activities,A. CIC-Compatible,Count of declared <activity> tags,int,Manifest,len(apk.get_activities()),2. Activities,ML feature,High,NaN if !manifest_parse_ok,Static manifest only
+num_services,A. CIC-Compatible,Count of declared <service> tags,int,Manifest,len(apk.get_services()),3. Services,ML feature,High,NaN if !manifest_parse_ok,Static manifest only
+num_receivers,A. CIC-Compatible,Count of declared <receiver> tags,int,Manifest,len(apk.get_receivers()),4. Receivers/Providers,ML feature,High,NaN if !manifest_parse_ok,Excludes runtime registerReceiver
+num_providers,A. CIC-Compatible,Count of declared <provider> tags,int,Manifest,len(apk.get_providers()),4. Receivers/Providers,ML feature,High,NaN if !manifest_parse_ok,Static manifest only
+num_intent_actions,A. CIC-Compatible,Count of distinct <action> names,int,Manifest,XML .findall('.//action'),5. Intent Actions,ML feature,High,NaN if !manifest_parse_ok,Static manifest only
+num_intent_categories,A. CIC-Compatible,Count of distinct <category> names,int,Manifest,XML .findall('.//category'),6. Intent Categories,ML feature,High,NaN if !manifest_parse_ok,Static manifest only
+num_permissions,A. CIC-Compatible,Count of unique requested permissions (incl. sdk-23),int,Manifest,get_permissions() + uses-permission-sdk-23,7. Permissions,ML feature,High,NaN if !manifest_parse_ok,Declared permissions only
+num_dangerous_permissions,A. CIC-Compatible,Count of AOSP dangerous permissions requested,int,Manifest,Intersect with DANGEROUS_PERMISSIONS,7. Permissions,ML feature,High,NaN if !manifest_parse_ok,AOSP list varies by API
+num_declared_permissions,A. CIC-Compatible,Count of custom <permission> tags,int,Manifest,len(apk.get_declared_permissions()),7. Permissions,ML feature,Medium,NaN if !manifest_parse_ok,Custom permissions only
+num_metadata,A. CIC-Compatible,Count of distinct <meta-data> names,int,Manifest,XML .findall('.//meta-data'),8. Meta-Data,ML feature,High,NaN if !manifest_parse_ok,Keys only
+num_system_features,A. CIC-Compatible,Count of <uses-feature> entries,int,Manifest,len(apk.get_features()),9. System Features,ML feature,High,NaN if !manifest_parse_ok,May be omitted in manifest
+num_icons,A. CIC-Compatible,Count of icon files in res/mipmap*,int,ZIP,Filter res/mipmap* image/.xml,10. Number of Icons,ML feature,Medium,NaN on ZIP error,Convention-dependent
+num_pictures,A. CIC-Compatible,Count of raster images outside res/mipmap*,int,ZIP,Filter raster extensions excl. mipmap,11. Number of Pictures,ML feature,Medium,NaN on ZIP error,Excludes vector XMLs
+num_videos,A. CIC-Compatible,Count of video files by extension,int,ZIP,Filter VIDEO_EXTENSIONS,12. Number of Videos,ML feature,Low,NaN on ZIP error,Extension-based
+num_audio_files,A. CIC-Compatible,Count of audio files by extension,int,ZIP,Filter AUDIO_EXTENSIONS,13. Number of Audio Files,ML feature,Low,NaN on ZIP error,Extension-based
+apk_size_bytes,A. CIC-Compatible,Compressed APK file size in bytes,int,Filesystem,os.path.getsize,14. Application Size,ML feature,High,Never missing,Compressed size
+num_dex_files,B. DEX & Code,Count of root classes*.dex files,int,ZIP/DEX,Regex ^classes(\d*)\.dex$,None,ML feature,High,NaN if !dex_parse_ok,Root DEX files
+total_dex_size_bytes,B. DEX & Code,Total uncompressed bytes across DEX files,int,DEX,Sum DEX header file_size,None,ML feature,High,NaN if !dex_parse_ok,Uncompressed DEX size
+dex_to_apk_size_ratio,B. DEX & Code,total_dex_size_bytes / apk_size_bytes,float,DEX/File,Derived ratio,None,ML feature,Medium,NaN if !dex_parse_ok,Ratio can exceed 1.0
+num_classes,B. DEX & Code,Total class_defs across DEX files,int,DEX,Sum class_defs_size,None,ML feature,High,NaN if !dex_parse_ok,Includes SDK classes
+num_defined_methods,B. DEX & Code,Defined methods (direct + virtual) in class_data_item,int,DEX,Sum direct_methods_size + virtual_methods_size,None,ML feature,High,NaN if !dex_parse_ok,Excludes external refs
+num_method_ids,B. DEX & Code,Total method_ids (defined + referenced) in DEX,int,DEX,Sum method_ids_size,None,ML feature,High,NaN if !dex_parse_ok,Includes external refs
+num_strings,B. DEX & Code,Total strings in DEX string_ids tables,int,DEX,Sum string_ids_size,None,ML feature,Medium,NaN if !dex_parse_ok,Obfuscation alters counts
+avg_methods_per_class,B. DEX & Code,num_defined_methods / num_classes,float,DEX,Derived ratio,None,ML feature,Medium,NaN if num_classes==0,Skewed by synthetic classes
+pct_short_class_names,G. Obfuscation,Fraction of classes with 1-2 char simple names,float,DEX,Inspect class_def descriptors,None,ML feature,Medium,NaN if num_classes==0,ProGuard/R8 causes this too
+api_ref_sms_count,C. Static API Refs,External method_id refs to SmsManager APIs,int,DEX,Match external method_ids,None,ML feature,High,NaN if !dex_parse_ok,Static ref != execution
+api_ref_telephony_count,C. Static API Refs,External method_id refs to TelephonyManager APIs,int,DEX,Match external method_ids,None,ML feature,High,NaN if !dex_parse_ok,Static ref != execution
+api_ref_location_count,C. Static API Refs,External method_id refs to Location APIs,int,DEX,Match external method_ids,None,ML feature,High,NaN if !dex_parse_ok,Static ref != execution
+api_ref_network_count,C. Static API Refs,External method_id refs to Network APIs,int,DEX,Match external method_ids,None,ML feature,High,NaN if !dex_parse_ok,Static ref != execution
+api_ref_reflection_count,C. Static API Refs,External method_id refs to java.lang.reflect.*,int,DEX,Match external method_ids,None,ML feature,High,NaN if !dex_parse_ok,Static ref != execution
+api_ref_dyn_load_count,C. Static API Refs,External method_id refs to ClassLoader APIs,int,DEX,Match external method_ids,None,ML feature,High,NaN if !dex_parse_ok,Static ref != execution
+api_ref_exec_count,C. Static API Refs,External method_id refs to Runtime/ProcessBuilder,int,DEX,Match external method_ids,None,ML feature,High,NaN if !dex_parse_ok,Static ref != execution
+api_ref_accessibility_count,C. Static API Refs,External method_id refs to Accessibility APIs,int,DEX,Match external method_ids,None,ML feature,High,NaN if !dex_parse_ok,Static ref != execution
+num_external_method_refs,C. Static API Refs,Method IDs whose class_idx is outside class_defs,int,DEX,Count method_ids not in defined_class_type_idxs,None,ML feature,Medium,NaN if !dex_parse_ok,External API surface
+num_exported_activities_explicit,D. Manifest Security,Activities with explicit android:exported=true,int,Manifest,XML attribute check,None,ML feature,High,NaN if !manifest_parse_ok,Explicit flag only
+num_exported_services_explicit,D. Manifest Security,Services with explicit android:exported=true,int,Manifest,XML attribute check,None,ML feature,High,NaN if !manifest_parse_ok,Explicit flag only
+num_exported_receivers_explicit,D. Manifest Security,Receivers with explicit android:exported=true,int,Manifest,XML attribute check,None,ML feature,High,NaN if !manifest_parse_ok,Explicit flag only
+num_exported_providers_explicit,D. Manifest Security,Providers with explicit android:exported=true,int,Manifest,XML attribute check,None,ML feature,High,NaN if !manifest_parse_ok,Explicit flag only
+is_debuggable,D. Manifest Security,Explicit android:debuggable flag,boolean,Manifest,XML application attribute,None,ML feature,High,NaN if !manifest_parse_ok,Defaults False if omitted
+allow_backup_explicit,D. Manifest Security,Explicit android:allowBackup flag (NaN if omitted),boolean,Manifest,XML application attribute,None,ML feature,Medium,NaN if omitted/failed,Explicit declaration only
+uses_cleartext_traffic_explicit,D. Manifest Security,Explicit android:usesCleartextTraffic flag,boolean,Manifest,XML application attribute,None,ML feature,Medium,NaN if omitted/failed,Not full networkSecurityConfig
+min_sdk_version,D. Manifest Security,Declared minSdkVersion,int,Manifest,apk.get_min_sdk_version(),None,Audit-only,High,NaN if missing,Correlates with OS skew
+target_sdk_version,D. Manifest Security,Declared targetSdkVersion,int,Manifest,apk.get_target_sdk_version(),None,Audit-only,High,NaN if missing,Correlates with OS skew
+num_native_libs,E. Native & Embedded,Count of .so files under lib/,int,ZIP,Regex ^lib/([^/]+)/([^/]+\.so)$,None,ML feature,High,NaN if !native_parse_ok,Multi-ABI multiplies count
+num_embedded_dex,E. Native & Embedded,Count of .dex files outside root classes*.dex,int,ZIP,Filter .dex not root,None,ML feature,High,NaN if !native_parse_ok,Extension-based
+num_embedded_jar_apk,E. Native & Embedded,Count of .jar/.apk files in assets/ or res/,int,ZIP,Filter assets/res .jar/.apk,None,ML feature,High,NaN if !native_parse_ok,Extension-based
+num_assets_files,E. Native & Embedded,Count of files under assets/,int,ZIP,Prefix assets/,None,ML feature,Medium,NaN if !media_parse_ok,High in hybrid apps
+num_total_zip_files,E. Native & Embedded,Total non-directory entries in APK ZIP,int,ZIP,Count non-dir entries,None,ML feature,Medium,NaN if !native_parse_ok,Archive complexity
+num_static_urls,F. Network Indicators,Distinct http/https URLs in DEX strings,int,DEX,Regex over DEX strings,None,ML feature,Medium,NaN if !dex_parse_ok,Static string != runtime traffic
+num_http_urls,F. Network Indicators,Distinct http:// URLs in DEX strings,int,DEX,Regex over DEX strings,None,ML feature,Medium,NaN if !dex_parse_ok,Static string != runtime traffic
+num_https_urls,F. Network Indicators,Distinct https:// URLs in DEX strings,int,DEX,Regex over DEX strings,None,ML feature,Medium,NaN if !dex_parse_ok,Static string != runtime traffic
+num_static_ipv4,F. Network Indicators,Distinct IPv4 strings in DEX strings,int,DEX,IPv4 regex over DEX strings,None,ML feature,Medium,NaN if !dex_parse_ok,May match version numbers
+cert_status,H. APK & Cert,Certificate state (signed/unsigned/parse_failed/unknown),categorical,Certificate,is_signed + get_certificates,None,Audit-only,High,Never missing,Parsing != verification
+is_signed,H. APK & Cert,Whether APK reports any signature,boolean,Certificate,apk.is_signed(),None,ML feature,Medium,NaN if !cert_parse_ok,Presence != verification
+signed_v1,H. APK & Cert,v1 signature scheme presence flag,boolean,Certificate,apk.is_signed_v1(),None,ML feature,Medium,NaN if !cert_parse_ok,Scheme presence only
+signed_v2,H. APK & Cert,v2 signature scheme presence flag,boolean,Certificate,apk.is_signed_v2(),None,ML feature,Medium,NaN if !cert_parse_ok,Scheme presence only
+signed_v3,H. APK & Cert,v3 signature scheme presence flag,boolean,Certificate,apk.is_signed_v3(),None,ML feature,Medium,NaN if !cert_parse_ok,Scheme presence only
+num_certificates,H. APK & Cert,Number of parsed signing certificates,int,Certificate,len(apk.get_certificates()),None,ML feature,Medium,NaN if !cert_parse_ok,0 if unsigned
+cert_validity_days,H. APK & Cert,Certificate validity span in days,int,Certificate,not_valid_after - not_valid_before,None,ML feature,Medium,NaN if unsigned/failed,Parsing only
+cert_is_self_issued,H. APK & Cert,Whether issuer == subject on primary cert,boolean,Certificate,cert.issuer == cert.subject,None,ML feature,Medium,NaN if unsigned/failed,Standard for Android release keys
+
+media_parse_ok,Metadata,Whether media/asset ZIP extraction succeeded,boolean,ZIP,Try/except around ZipFile,None,Audit-only,Medium,False on error,Distinguishes ZIP failure from 0
+native_parse_ok,Metadata,Whether native/embedded ZIP extraction succeeded,boolean,ZIP,Try/except around ZipFile,None,Audit-only,Medium,False on error,Distinguishes ZIP failure from 0
+total_extract_s,Metadata,Total wall-clock extraction seconds for the APK,float,Pipeline,Sum of module timings,None,Audit-only,Low,NaN on failure,Benchmarking metadata
+api_ref_contacts_count,C. Static API Refs,External method_id refs to ContactsContract APIs,int,DEX,Match external method_ids,None,ML feature,Medium,NaN if !dex_parse_ok,Static ref != execution
+api_ref_camera_audio_count,C. Static API Refs,External method_id refs to Camera/MediaRecorder/AudioRecord,int,DEX,Match external method_ids,None,ML feature,Medium,NaN if !dex_parse_ok,Static ref != execution
+api_ref_file_io_count,C. Static API Refs,External method_id refs to File/FileStream APIs,int,DEX,Match external method_ids,None,ML feature,Low,NaN if !dex_parse_ok,Static ref != execution
+api_ref_crypto_count,C. Static API Refs,External method_id refs to javax.crypto/MessageDigest,int,DEX,Match external method_ids,None,ML feature,Medium,NaN if !dex_parse_ok,Static ref != execution
+api_ref_webview_count,C. Static API Refs,External method_id refs to WebView APIs,int,DEX,Match external method_ids,None,ML feature,Medium,NaN if !dex_parse_ok,Static ref != execution
+num_component_permissions,D. Manifest Security,Components declaring android:permission,int,Manifest,XML attribute check across components,None,ML feature,Low,NaN if !manifest_parse_ok,Static manifest only
+version_code,H. APK & Cert,Numeric android:versionCode,int,Manifest,apk.get_androidversion_code(),None,Audit-only,Medium,NaN if missing,Can leak build recency
+version_name,H. APK & Cert,String android:versionName,str,Manifest,apk.get_androidversion_name(),None,Metadata,Low,NULL if missing,Free-text identifier

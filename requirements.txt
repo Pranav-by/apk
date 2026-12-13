@@ -1,0 +1,10 @@
+androguard==4.1.4
+pandas>=2.2,<4.0
+numpy>=2.0,<3.0
+scikit-learn>=1.5,<2.0
+scipy>=1.14,<2.0
+pyarrow>=18.0
+tqdm>=4.66
+joblib>=1.4
+pytest>=8.0
+

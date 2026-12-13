@@ -1,0 +1,13 @@
+config,model,TN_pct,FP_pct,FN_pct,TP_pct
+config_a,Logistic Regression,64.94,35.06,20.97,79.03
+config_a,Decision Tree,72.73,27.27,31.45,68.55
+config_a,Random Forest,74.03,25.97,33.06,66.94
+config_a,HistGradientBoosting,77.27,22.73,34.68,65.32
+config_a,XGBoost,78.57,21.43,33.87,66.13
+config_a,LightGBM,77.27,22.73,33.87,66.13
+config_b,Logistic Regression,62.99,37.01,29.03,70.97
+config_b,Decision Tree,56.49,43.51,33.06,66.94
+config_b,Random Forest,74.68,25.32,38.71,61.29
+config_b,HistGradientBoosting,75.97,24.03,39.52,60.48
+config_b,XGBoost,67.53,32.47,34.68,65.32
+config_b,LightGBM,74.68,25.32,39.52,60.48

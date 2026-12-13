@@ -1,0 +1,84 @@
+feature_name,category,data_type,feature_role,in_master_csv,in_ml_excluded,audit_status,notes
+sample_id,Metadata,str,Metadata,True,True,OK,Documented and consistent
+duplicate_group,Metadata,str,Metadata,True,True,OK,Documented and consistent
+apk_filename,Metadata,str,Metadata,True,True,OK,Documented and consistent
+relative_apk_path,Metadata,str,Metadata,True,True,OK,Documented and consistent
+sha256,Metadata,str,Metadata,True,True,OK,Documented and consistent
+label,Metadata,int,Metadata,True,False,OK,Documented and consistent
+android_version,Metadata,categorical,Audit-only,True,True,OK,Documented and consistent
+extraction_status,Metadata,categorical,Audit-only,True,True,OK,Documented and consistent
+manifest_parse_ok,Metadata,boolean,Audit-only,True,True,OK,Documented and consistent
+dex_parse_ok,Metadata,boolean,Audit-only,True,True,OK,Documented and consistent
+cert_parse_ok,Metadata,boolean,Audit-only,True,True,OK,Documented and consistent
+package_name,A. CIC-Compatible,str,Metadata,True,True,OK,Documented and consistent
+num_activities,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_services,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_receivers,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_providers,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_intent_actions,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_intent_categories,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_permissions,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_dangerous_permissions,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_declared_permissions,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_metadata,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_system_features,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_icons,A. CIC-Compatible,int,ML feature,True,False,Clarification Needed,Uses project-specific ZIP path/extension heuristics (may differ from CIC apktool)
+num_pictures,A. CIC-Compatible,int,ML feature,True,False,Clarification Needed,Uses project-specific ZIP path/extension heuristics (may differ from CIC apktool)
+num_videos,A. CIC-Compatible,int,ML feature,True,False,Clarification Needed,Uses project-specific ZIP path/extension heuristics (may differ from CIC apktool)
+num_audio_files,A. CIC-Compatible,int,ML feature,True,False,Clarification Needed,Uses project-specific ZIP path/extension heuristics (may differ from CIC apktool)
+apk_size_bytes,A. CIC-Compatible,int,ML feature,True,False,OK,Documented and consistent
+num_dex_files,B. DEX & Code,int,ML feature,True,False,OK,Documented and consistent
+total_dex_size_bytes,B. DEX & Code,int,ML feature,True,False,OK,Documented and consistent
+dex_to_apk_size_ratio,B. DEX & Code,float,ML feature,True,False,OK,Documented and consistent
+num_classes,B. DEX & Code,int,ML feature,True,False,OK,Documented and consistent
+num_defined_methods,B. DEX & Code,int,ML feature,True,False,OK,Documented and consistent
+num_method_ids,B. DEX & Code,int,ML feature,True,False,OK,Documented and consistent
+num_strings,B. DEX & Code,int,ML feature,True,False,OK,Documented and consistent
+avg_methods_per_class,B. DEX & Code,float,ML feature,True,False,OK,Documented and consistent
+pct_short_class_names,G. Obfuscation,float,ML feature,True,False,Clarification Needed,"Unit clarification: named pct_* but stored as 0.0-1.0 fraction, not 0-100%"
+api_ref_sms_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+api_ref_telephony_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+api_ref_location_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+api_ref_network_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+api_ref_reflection_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+api_ref_dyn_load_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+api_ref_exec_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+api_ref_accessibility_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+num_external_method_refs,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+num_exported_activities_explicit,D. Manifest Security,int,ML feature,True,False,OK,Documented and consistent
+num_exported_services_explicit,D. Manifest Security,int,ML feature,True,False,OK,Documented and consistent
+num_exported_receivers_explicit,D. Manifest Security,int,ML feature,True,False,OK,Documented and consistent
+num_exported_providers_explicit,D. Manifest Security,int,ML feature,True,False,OK,Documented and consistent
+is_debuggable,D. Manifest Security,boolean,ML feature,True,False,OK,Documented and consistent
+allow_backup_explicit,D. Manifest Security,boolean,ML feature,True,False,OK,Documented and consistent
+uses_cleartext_traffic_explicit,D. Manifest Security,boolean,ML feature,True,False,OK,Documented and consistent
+min_sdk_version,D. Manifest Security,int,Audit-only,True,True,OK,Documented and consistent
+target_sdk_version,D. Manifest Security,int,Audit-only,True,True,OK,Documented and consistent
+num_native_libs,E. Native & Embedded,int,ML feature,True,False,OK,Documented and consistent
+num_embedded_dex,E. Native & Embedded,int,ML feature,True,False,OK,Documented and consistent
+num_embedded_jar_apk,E. Native & Embedded,int,ML feature,True,False,OK,Documented and consistent
+num_assets_files,E. Native & Embedded,int,ML feature,True,False,OK,Documented and consistent
+num_total_zip_files,E. Native & Embedded,int,ML feature,True,False,OK,Documented and consistent
+num_static_urls,F. Network Indicators,int,ML feature,True,False,OK,Documented and consistent
+num_http_urls,F. Network Indicators,int,ML feature,True,False,OK,Documented and consistent
+num_https_urls,F. Network Indicators,int,ML feature,True,False,OK,Documented and consistent
+num_static_ipv4,F. Network Indicators,int,ML feature,True,False,OK,Documented and consistent
+cert_status,H. APK & Cert,categorical,Audit-only,True,True,OK,Documented and consistent
+is_signed,H. APK & Cert,boolean,ML feature,True,False,OK,Documented and consistent
+signed_v1,H. APK & Cert,boolean,ML feature,True,False,OK,Documented and consistent
+signed_v2,H. APK & Cert,boolean,ML feature,True,False,OK,Documented and consistent
+signed_v3,H. APK & Cert,boolean,ML feature,True,False,OK,Documented and consistent
+num_certificates,H. APK & Cert,int,ML feature,True,False,OK,Documented and consistent
+cert_validity_days,H. APK & Cert,int,ML feature,True,False,OK,Documented and consistent
+cert_is_self_issued,H. APK & Cert,boolean,ML feature,True,False,OK,Documented and consistent
+media_parse_ok,Metadata,boolean,Audit-only,True,True,OK,Documented and consistent
+native_parse_ok,Metadata,boolean,Audit-only,True,True,OK,Documented and consistent
+total_extract_s,Metadata,float,Audit-only,True,False,Config Mismatch,Marked Audit-only in dict but missing from config.ML_EXCLUDED_COLUMNS
+api_ref_contacts_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+api_ref_camera_audio_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+api_ref_file_io_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+api_ref_crypto_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+api_ref_webview_count,C. Static API Refs,int,ML feature,True,False,OK,Documented and consistent
+num_component_permissions,D. Manifest Security,int,ML feature,True,False,OK,Documented and consistent
+version_code,H. APK & Cert,int,Audit-only,True,True,OK,Documented and consistent
+version_name,H. APK & Cert,str,Metadata,True,True,OK,Documented and consistent

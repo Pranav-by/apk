@@ -1,0 +1,18 @@
+column,source,risk_level,classification,evidence
+sample_id,master/raw,Critical,Exclude (Identifier),Unique row ID; zero predictive meaning
+duplicate_group,master,Critical,Exclude (Identifier),SHA-256 prefix (1869 unique)
+sha256,master/raw,Critical,Exclude (Identifier),1869 unique file hashes
+apk_filename,master,Critical,Exclude (Identifier),SHA-256 hex filename; identifier only
+relative_apk_path,master,Critical,Exclude (Direct Target Leakage),Starts with b/ or m/ — directly encodes label
+package_name,master,Critical,Retain as Metadata / Group Split Key,"4 repeated packages, 0 cross-class packages; high-cardinality ID"
+version_name,master,Warning,Retain as Metadata,Free-text app version identifier
+version_code,master,Warning,Exclude (Audit-Only),Build recency proxy
+android_version,master,Critical,Exclude (Audit-Only / OS Skew),Malware heavily skewed to Android12 (336) vs Android16 (15)
+min_sdk_version,master,Warning,Exclude Initially (Audit-Only),Correlates with Android12-16 sampling skew
+target_sdk_version,master,Critical,Exclude Initially (Audit-Only),Strongly correlates with Android12-16 folder skew
+total_extract_s,master,Critical,Exclude (Audit-Only / Pipeline Artifact),Runtime of extractor; currently missing from ML_EXCLUDED_COLUMNS
+extraction_status_and_parse_ok_flags,master,Critical,Exclude (Audit-Only),6 failed APKs are all benign (truncated ZIPs); pipeline status != app behavior
+raw_cert_sha256,raw,Critical,Exclude (Identifier / Signer Leakage),"31 repeated certs (max cluster=14, cross-class=7)"
+raw_cert_issuer / raw_cert_subject,raw,Warning,Investigate Further / Group-Aware Audit,Signer identity can leak dataset source or developer
+cert_status / cert_validity_days / cert_is_self_issued,master,Informational,Safe Candidate Predictor (Monitor),Legitimate security signals; monitor for signer-cluster bias
+63_scalar_ml_features,master,Informational,Safe Candidate Predictors,Static structural/API/manifest counts (after excluding total_extract_s)

@@ -1,0 +1,4 @@
+model,valid_n,false_positives_on_benign,benign_false_alarm_rate_pct,fp_citing_standard_apis_or_perms,false_negatives_on_malware,malware_miss_rate_pct
+Qwen 2.5 3B,260,71,49.31,69,55,47.41
+Llama 3.1 8B,276,149,97.39,149,4,3.25
+Mistral Small 24B (Merged+Rec),277,38,24.68,35,84,68.29

@@ -1,0 +1,73 @@
+config,model,android_version,test_samples,benign_count,malware_count,tp,tn,fp,fn,malware_recall,benign_recall,f1
+config_a,Logistic Regression,Android12,73,21,52,50,3,18,2,0.9615,0.1429,0.8333
+config_a,Logistic Regression,Android12L,46,21,25,24,6,15,1,0.96,0.2857,0.75
+config_a,Logistic Regression,Android13,58,30,28,18,16,14,10,0.6429,0.5333,0.6
+config_a,Logistic Regression,Android14,39,28,11,4,23,5,7,0.3636,0.8214,0.4
+config_a,Logistic Regression,Android15,29,23,6,1,21,2,5,0.1667,0.913,0.2222
+config_a,Logistic Regression,Android16,33,31,2,1,31,0,1,0.5,1.0,0.6667
+config_a,Decision Tree,Android12,73,21,52,41,10,11,11,0.7885,0.4762,0.7885
+config_a,Decision Tree,Android12L,46,21,25,16,12,9,9,0.64,0.5714,0.64
+config_a,Decision Tree,Android13,58,30,28,21,18,12,7,0.75,0.6,0.6885
+config_a,Decision Tree,Android14,39,28,11,3,22,6,8,0.2727,0.7857,0.3
+config_a,Decision Tree,Android15,29,23,6,4,20,3,2,0.6667,0.8696,0.6154
+config_a,Decision Tree,Android16,33,31,2,0,30,1,2,0.0,0.9677,0.0
+config_a,Random Forest,Android12,73,21,52,43,9,12,9,0.8269,0.4286,0.8037
+config_a,Random Forest,Android12L,46,21,25,16,12,9,9,0.64,0.5714,0.64
+config_a,Random Forest,Android13,58,30,28,19,15,15,9,0.6786,0.5,0.6129
+config_a,Random Forest,Android14,39,28,11,3,26,2,8,0.2727,0.9286,0.375
+config_a,Random Forest,Android15,29,23,6,1,21,2,5,0.1667,0.913,0.2222
+config_a,Random Forest,Android16,33,31,2,1,31,0,1,0.5,1.0,0.6667
+config_a,HistGradientBoosting,Android12,73,21,52,46,6,15,6,0.8846,0.2857,0.8142
+config_a,HistGradientBoosting,Android12L,46,21,25,11,15,6,14,0.44,0.7143,0.5238
+config_a,HistGradientBoosting,Android13,58,30,28,20,16,14,8,0.7143,0.5333,0.6452
+config_a,HistGradientBoosting,Android14,39,28,11,3,28,0,8,0.2727,1.0,0.4286
+config_a,HistGradientBoosting,Android15,29,23,6,1,23,0,5,0.1667,1.0,0.2857
+config_a,HistGradientBoosting,Android16,33,31,2,0,31,0,2,0.0,1.0,0.0
+config_a,XGBoost,Android12,73,21,52,42,6,15,10,0.8077,0.2857,0.7706
+config_a,XGBoost,Android12L,46,21,25,14,15,6,11,0.56,0.7143,0.6222
+config_a,XGBoost,Android13,58,30,28,20,19,11,8,0.7143,0.6333,0.678
+config_a,XGBoost,Android14,39,28,11,4,27,1,7,0.3636,0.9643,0.5
+config_a,XGBoost,Android15,29,23,6,1,23,0,5,0.1667,1.0,0.2857
+config_a,XGBoost,Android16,33,31,2,1,31,0,1,0.5,1.0,0.6667
+config_a,LightGBM,Android12,73,21,52,45,8,13,7,0.8654,0.381,0.8182
+config_a,LightGBM,Android12L,46,21,25,11,14,7,14,0.44,0.6667,0.5116
+config_a,LightGBM,Android13,58,30,28,21,16,14,7,0.75,0.5333,0.6667
+config_a,LightGBM,Android14,39,28,11,3,27,1,8,0.2727,0.9643,0.4
+config_a,LightGBM,Android15,29,23,6,1,23,0,5,0.1667,1.0,0.2857
+config_a,LightGBM,Android16,33,31,2,1,31,0,1,0.5,1.0,0.6667
+config_b,Logistic Regression,Android12,73,21,52,44,7,14,8,0.8462,0.3333,0.8
+config_b,Logistic Regression,Android12L,46,21,25,20,9,12,5,0.8,0.4286,0.7018
+config_b,Logistic Regression,Android13,58,30,28,18,16,14,10,0.6429,0.5333,0.6
+config_b,Logistic Regression,Android14,39,28,11,3,18,10,8,0.2727,0.6429,0.25
+config_b,Logistic Regression,Android15,29,23,6,2,20,3,4,0.3333,0.8696,0.3636
+config_b,Logistic Regression,Android16,33,31,2,1,27,4,1,0.5,0.871,0.2857
+config_b,Decision Tree,Android12,73,21,52,39,4,17,13,0.75,0.1905,0.7222
+config_b,Decision Tree,Android12L,46,21,25,18,11,10,7,0.72,0.5238,0.6792
+config_b,Decision Tree,Android13,58,30,28,17,13,17,11,0.6071,0.4333,0.5484
+config_b,Decision Tree,Android14,39,28,11,6,17,11,5,0.5455,0.6071,0.4286
+config_b,Decision Tree,Android15,29,23,6,2,19,4,4,0.3333,0.8261,0.3333
+config_b,Decision Tree,Android16,33,31,2,1,23,8,1,0.5,0.7419,0.1818
+config_b,Random Forest,Android12,73,21,52,37,9,12,15,0.7115,0.4286,0.7327
+config_b,Random Forest,Android12L,46,21,25,16,13,8,9,0.64,0.619,0.6531
+config_b,Random Forest,Android13,58,30,28,17,18,12,11,0.6071,0.6,0.5965
+config_b,Random Forest,Android14,39,28,11,4,27,1,7,0.3636,0.9643,0.5
+config_b,Random Forest,Android15,29,23,6,1,20,3,5,0.1667,0.8696,0.2
+config_b,Random Forest,Android16,33,31,2,1,28,3,1,0.5,0.9032,0.3333
+config_b,HistGradientBoosting,Android12,73,21,52,36,9,12,16,0.6923,0.4286,0.72
+config_b,HistGradientBoosting,Android12L,46,21,25,16,12,9,9,0.64,0.5714,0.64
+config_b,HistGradientBoosting,Android13,58,30,28,17,21,9,11,0.6071,0.7,0.6296
+config_b,HistGradientBoosting,Android14,39,28,11,3,25,3,8,0.2727,0.8929,0.3529
+config_b,HistGradientBoosting,Android15,29,23,6,2,21,2,4,0.3333,0.913,0.4
+config_b,HistGradientBoosting,Android16,33,31,2,1,29,2,1,0.5,0.9355,0.4
+config_b,XGBoost,Android12,73,21,52,38,8,13,14,0.7308,0.381,0.7379
+config_b,XGBoost,Android12L,46,21,25,19,11,10,6,0.76,0.5238,0.7037
+config_b,XGBoost,Android13,58,30,28,18,17,13,10,0.6429,0.5667,0.6102
+config_b,XGBoost,Android14,39,28,11,4,22,6,7,0.3636,0.7857,0.381
+config_b,XGBoost,Android15,29,23,6,1,20,3,5,0.1667,0.8696,0.2
+config_b,XGBoost,Android16,33,31,2,1,26,5,1,0.5,0.8387,0.25
+config_b,LightGBM,Android12,73,21,52,39,11,10,13,0.75,0.5238,0.7723
+config_b,LightGBM,Android12L,46,21,25,13,14,7,12,0.52,0.6667,0.5778
+config_b,LightGBM,Android13,58,30,28,18,18,12,10,0.6429,0.6,0.6207
+config_b,LightGBM,Android14,39,28,11,3,24,4,8,0.2727,0.8571,0.3333
+config_b,LightGBM,Android15,29,23,6,1,21,2,5,0.1667,0.913,0.2222
+config_b,LightGBM,Android16,33,31,2,1,27,4,1,0.5,0.871,0.2857

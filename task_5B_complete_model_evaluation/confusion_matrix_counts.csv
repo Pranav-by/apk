@@ -1,0 +1,13 @@
+config,model,TN,FP,FN,TP
+config_a,Logistic Regression,100,54,26,98
+config_a,Decision Tree,112,42,39,85
+config_a,Random Forest,114,40,41,83
+config_a,HistGradientBoosting,119,35,43,81
+config_a,XGBoost,121,33,42,82
+config_a,LightGBM,119,35,42,82
+config_b,Logistic Regression,97,57,36,88
+config_b,Decision Tree,87,67,41,83
+config_b,Random Forest,115,39,48,76
+config_b,HistGradientBoosting,117,37,49,75
+config_b,XGBoost,104,50,43,81
+config_b,LightGBM,115,39,49,75

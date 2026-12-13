@@ -1,0 +1,40 @@
+{
+  "numeric_imputer": "SimpleImputer(strategy='median', add_indicator=True)",
+  "boolean_imputer": "SimpleImputer(strategy='most_frequent', add_indicator=True)",
+  "fit_scope": "train_only",
+  "raw_features_included": false,
+  "config_a": {
+    "input_features": 65,
+    "output_features_with_indicators": 101,
+    "train_shape": [
+      1306,
+      103
+    ],
+    "val_shape": [
+      279,
+      103
+    ],
+    "test_shape": [
+      278,
+      103
+    ],
+    "missing_indicators_added": 36
+  },
+  "config_b": {
+    "input_features": 63,
+    "output_features_with_indicators": 99,
+    "train_shape": [
+      1306,
+      101
+    ],
+    "val_shape": [
+      279,
+      101
+    ],
+    "test_shape": [
+      278,
+      101
+    ],
+    "missing_indicators_added": 36
+  }
+}

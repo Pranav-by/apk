@@ -1,0 +1,49 @@
+config,model,class_or_avg,precision,recall,f1_score,support
+config_a,Logistic Regression,benign,0.7937,0.6494,0.7143,154
+config_a,Logistic Regression,malware,0.6447,0.7903,0.7101,124
+config_a,Logistic Regression,macro avg,0.7192,0.7198,0.7122,278
+config_a,Logistic Regression,weighted avg,0.7272,0.7122,0.7124,278
+config_a,Decision Tree,benign,0.7417,0.7273,0.7344,154
+config_a,Decision Tree,malware,0.6693,0.6855,0.6773,124
+config_a,Decision Tree,macro avg,0.7055,0.7064,0.7059,278
+config_a,Decision Tree,weighted avg,0.7094,0.7086,0.7089,278
+config_a,Random Forest,benign,0.7355,0.7403,0.7379,154
+config_a,Random Forest,malware,0.6748,0.6694,0.6721,124
+config_a,Random Forest,macro avg,0.7051,0.7048,0.705,278
+config_a,Random Forest,weighted avg,0.7084,0.7086,0.7085,278
+config_a,HistGradientBoosting,benign,0.7346,0.7727,0.7532,154
+config_a,HistGradientBoosting,malware,0.6983,0.6532,0.675,124
+config_a,HistGradientBoosting,macro avg,0.7164,0.713,0.7141,278
+config_a,HistGradientBoosting,weighted avg,0.7184,0.7194,0.7183,278
+config_a,XGBoost,benign,0.7423,0.7857,0.7634,154
+config_a,XGBoost,malware,0.713,0.6613,0.6862,124
+config_a,XGBoost,macro avg,0.7277,0.7235,0.7248,278
+config_a,XGBoost,weighted avg,0.7293,0.7302,0.729,278
+config_a,LightGBM,benign,0.7391,0.7727,0.7556,154
+config_a,LightGBM,malware,0.7009,0.6613,0.6805,124
+config_a,LightGBM,macro avg,0.72,0.717,0.718,278
+config_a,LightGBM,weighted avg,0.7221,0.723,0.7221,278
+config_b,Logistic Regression,benign,0.7293,0.6299,0.676,154
+config_b,Logistic Regression,malware,0.6069,0.7097,0.6543,124
+config_b,Logistic Regression,macro avg,0.6681,0.6698,0.6651,278
+config_b,Logistic Regression,weighted avg,0.6747,0.6655,0.6663,278
+config_b,Decision Tree,benign,0.6797,0.5649,0.617,154
+config_b,Decision Tree,malware,0.5533,0.6694,0.6058,124
+config_b,Decision Tree,macro avg,0.6165,0.6171,0.6114,278
+config_b,Decision Tree,weighted avg,0.6233,0.6115,0.612,278
+config_b,Random Forest,benign,0.7055,0.7468,0.7256,154
+config_b,Random Forest,malware,0.6609,0.6129,0.636,124
+config_b,Random Forest,macro avg,0.6832,0.6798,0.6808,278
+config_b,Random Forest,weighted avg,0.6856,0.6871,0.6856,278
+config_b,HistGradientBoosting,benign,0.7048,0.7597,0.7312,154
+config_b,HistGradientBoosting,malware,0.6696,0.6048,0.6356,124
+config_b,HistGradientBoosting,macro avg,0.6872,0.6823,0.6834,278
+config_b,HistGradientBoosting,weighted avg,0.6891,0.6906,0.6886,278
+config_b,XGBoost,benign,0.7075,0.6753,0.691,154
+config_b,XGBoost,malware,0.6183,0.6532,0.6353,124
+config_b,XGBoost,macro avg,0.6629,0.6643,0.6632,278
+config_b,XGBoost,weighted avg,0.6677,0.6655,0.6662,278
+config_b,LightGBM,benign,0.7012,0.7468,0.7233,154
+config_b,LightGBM,malware,0.6579,0.6048,0.6303,124
+config_b,LightGBM,macro avg,0.6796,0.6758,0.6768,278
+config_b,LightGBM,weighted avg,0.6819,0.6835,0.6818,278

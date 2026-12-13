@@ -1,0 +1,13 @@
+config,model,android_version,test_samples,benign_count,malware_count,low_sample_warning,tp,tn,fp,fn,recall,precision,f1
+config_a,XGBoost,Android12,73,21,52,False,42,6,15,10,0.8077,0.7368,0.7706
+config_a,XGBoost,Android12L,46,21,25,False,14,15,6,11,0.56,0.7,0.6222
+config_a,XGBoost,Android13,58,30,28,False,20,19,11,8,0.7143,0.6452,0.678
+config_a,XGBoost,Android14,39,28,11,True,4,27,1,7,0.3636,0.8,0.5
+config_a,XGBoost,Android15,29,23,6,True,1,23,0,5,0.1667,1.0,0.2857
+config_a,XGBoost,Android16,33,31,2,True,1,31,0,1,0.5,1.0,0.6667
+config_b,LightGBM,Android12,73,21,52,False,39,11,10,13,0.75,0.7959,0.7723
+config_b,LightGBM,Android12L,46,21,25,False,13,14,7,12,0.52,0.65,0.5778
+config_b,LightGBM,Android13,58,30,28,False,18,18,12,10,0.6429,0.6,0.6207
+config_b,LightGBM,Android14,39,28,11,True,3,24,4,8,0.2727,0.4286,0.3333
+config_b,LightGBM,Android15,29,23,6,True,1,21,2,5,0.1667,0.3333,0.2222
+config_b,LightGBM,Android16,33,31,2,True,1,27,4,1,0.5,0.2,0.2857

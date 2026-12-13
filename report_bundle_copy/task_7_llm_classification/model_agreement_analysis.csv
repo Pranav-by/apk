@@ -1,0 +1,22 @@
+metric,count
+ML vs Qwen evaluated_n,260
+ML vs Qwen agree,126
+ML vs Qwen disagree,134
+ML correct & Qwen wrong,84
+Qwen correct & ML wrong,50
+ML vs Llama evaluated_n,276
+ML vs Llama agree,164
+ML vs Llama disagree,112
+ML correct & Llama wrong,86
+Llama correct & ML wrong,26
+Qwen vs Llama evaluated_n,258
+Qwen vs Llama agree,140
+Qwen vs Llama disagree,118
+ML vs Mistral-24B (Rec) evaluated_n,277
+ML vs Mistral-24B (Rec) agree,141
+ML vs Mistral-24B (Rec) disagree,136
+ML correct & Mistral-24B wrong,82
+Mistral-24B correct & ML wrong,54
+"All 3 (ML, Qwen, Llama) correct",51
+"All 3 (ML, Qwen, Llama) wrong",29
+Qwen & Llama agree but ML differs,60

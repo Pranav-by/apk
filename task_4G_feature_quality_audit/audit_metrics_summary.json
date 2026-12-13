@@ -1,0 +1,118 @@
+{
+  "sanity": {
+    "negative_num_permissions": 0,
+    "negative_num_activities": 0,
+    "non_positive_apk_size": 0,
+    "dangerous_gt_total_perms": 0,
+    "pct_short_class_names_gt_1": 0,
+    "dex_ratio_gt_1": 776,
+    "defined_methods_gt_method_ids": 0
+  },
+  "high_corr_pairs_count": 88,
+  "top_high_corr_pairs": [
+    [
+      "num_defined_methods",
+      "num_method_ids",
+      0.9985
+    ],
+    [
+      "num_classes",
+      "num_defined_methods",
+      0.9861
+    ],
+    [
+      "num_classes",
+      "num_method_ids",
+      0.9823
+    ],
+    [
+      "num_method_ids",
+      "num_strings",
+      0.979
+    ],
+    [
+      "num_defined_methods",
+      "num_strings",
+      0.9728
+    ],
+    [
+      "num_method_ids",
+      "num_external_method_refs",
+      0.969
+    ],
+    [
+      "num_method_ids",
+      "api_ref_file_io_count",
+      0.9682
+    ],
+    [
+      "total_dex_size_bytes",
+      "num_method_ids",
+      0.9672
+    ],
+    [
+      "api_ref_file_io_count",
+      "num_external_method_refs",
+      0.9651
+    ],
+    [
+      "total_dex_size_bytes",
+      "num_defined_methods",
+      0.965
+    ],
+    [
+      "num_defined_methods",
+      "api_ref_file_io_count",
+      0.9638
+    ],
+    [
+      "total_dex_size_bytes",
+      "num_strings",
+      0.9624
+    ]
+  ],
+  "key_pairs": {
+    "perm_vs_dangerous": 0.7314,
+    "urls_vs_https": 0.956,
+    "urls_vs_http": 0.8225,
+    "classes_vs_defined_methods": 0.9861,
+    "apk_size_vs_dex_size": 0.5236
+  },
+  "rep_pkgs": 4,
+  "cross_cls_pkgs": 0,
+  "rep_certs": 31,
+  "cross_cls_certs": 7,
+  "top_cert_cnt": 14,
+  "top6_effect": [
+    {
+      "feature_name": "target_sdk_version",
+      "effect_size_r": -0.4197,
+      "p_value_bh_fdr": 0.0
+    },
+    {
+      "feature_name": "min_sdk_version",
+      "effect_size_r": -0.302,
+      "p_value_bh_fdr": 0.0
+    },
+    {
+      "feature_name": "signed_v1",
+      "effect_size_r": 0.2136,
+      "p_value_bh_fdr": 0.0
+    },
+    {
+      "feature_name": "api_ref_dyn_load_count",
+      "effect_size_r": 0.1961,
+      "p_value_bh_fdr": 0.0
+    },
+    {
+      "feature_name": "api_ref_telephony_count",
+      "effect_size_r": 0.1806,
+      "p_value_bh_fdr": 0.0
+    },
+    {
+      "feature_name": "version_code",
+      "effect_size_r": -0.1544,
+      "p_value_bh_fdr": 8e-08
+    }
+  ]
+}

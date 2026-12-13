@@ -1,0 +1,2 @@
+"""Independent static feature extractors."""
+

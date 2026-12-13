@@ -1,0 +1,20 @@
+raw_column,representation,missing_nan,empty_or_missing_total,unique_tokens,avg_tokens_per_nonnull_apk,rare_singleton_tokens,apks_with_internal_duplicates,max_class_freq_diff_pp_top50,top_3_tokens
+raw_permissions,json_list,6,16,2147,19.25,1807,0,21.08,android.permission.INTERNET(1833); android.permission.ACCESS_NETWORK_STATE(1782); android.permission.WAKE_LOCK(1612)
+raw_declared_permissions,json_list,6,801,1488,0.81,1476,0,0.48,android.permission.MEDIA_CONTENT_CONTROL(6); .permission.C2D_MESSAGE(4); android.permission.INTERACT_ACROSS_USERS_FULL(4)
+raw_activities,json_list,6,6,51475,45.58,48949,0,13.12,com.google.android.gms.common.api.GoogleApiActivity(1540); com.google.android.gms.ads.AdActivity(792); com.google.android.gms.auth.api.signin.internal.SignInHubActivity(664)
+raw_services,json_list,6,149,3637,12.83,2944,0,11.56,com.google.firebase.components.ComponentDiscoveryService(1297); com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService(1235); com.google.android.datatransport.runtime.backends.TransportBackendDiscovery(1235)
+raw_receivers,json_list,6,140,2145,10.46,1782,0,28.0,com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver(1230); androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver(1142); androidx.work.impl.background.systemalarm.RescheduleReceiver(1137)
+raw_providers,json_list,6,65,1113,5.97,820,0,11.95,androidx.startup.InitializationProvider(1554); com.google.firebase.provider.FirebaseInitProvider(1271); com.google.android.gms.ads.MobileAdsInitProvider(763)
+raw_intent_actions,json_list,6,6,1912,18.22,1426,0,28.7,android.intent.action.MAIN(1862); android.intent.action.VIEW(1560); android.intent.action.BOOT_COMPLETED(1281)
+raw_intent_categories,json_list,6,7,459,2.83,440,0,3.01,android.intent.category.LAUNCHER(1862); android.intent.category.BROWSABLE(1497); android.intent.category.DEFAULT(1244)
+raw_metadata_names,json_list,6,10,2723,24.09,1843,0,28.0,com.google.android.gms.version(1635); com.android.vending.derived.apk.id(1552); com.android.vending.splits(1512)
+raw_system_features,json_list,6,919,99,1.9,44,0,3.41,android.hardware.camera(523); android.hardware.camera.autofocus(359); android.hardware.touchscreen(292)
+raw_api_references,json_list,7,8,1543,400.76,118,0,4.02,Ljava/lang/reflect/Method;->invoke(1858); Ljava/io/File;-><init>(1856); Ljava/io/FileInputStream;-><init>(1855)
+raw_urls,json_list,7,52,27876,94.2,22044,0,16.72,http://schemas.android.com/apk/res/android(1722); https://plus.google.com/(1382); https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps(1369)
+raw_domains,json_list,7,52,9786,47.77,7064,0,22.34,schemas.android.com(1722); plus.google.com(1395); ns.adobe.com(1392)
+raw_ips,json_list,7,506,2173,16.89,1303,0,12.32,127.0.0.1(952); 0.0.0.0(726); 1.3.6.1(304)
+native_abis,json_list,6,1499,8,0.68,1,0,8.11,arm64-v8a(367); armeabi-v7a(329); x86_64(231)
+raw_native_libs,json_list,6,1499,3661,9.3,2462,0,3.18,lib/arm64-v8a/libc++_shared.so(93); lib/armeabi-v7a/libc++_shared.so(85); lib/arm64-v8a/libimagepipeline.so(82)
+raw_cert_sha256,string,9,9,1805,1.0,1774,0,0.85,b30b41d1aba6a0dea578df76f07a026a2efcb5b12021e2a4f8eb0848e155810d(14); 3b61c2a82aff9f7652ffe0b04be3c8f248b5e1aa7063f1a3846f0cf5c778628a(7); 63b77e56a356805ed4f09b814ed84eafc2af7afa5691ef2b4eb6cc52143c3b44(4)
+raw_cert_issuer,string,9,9,631,1.0,596,0,1.37,"Common Name: Android, Organizational Unit: Android, Organization: Google Inc., Locality: Mountain View, State/Province: California, Country: US(1164); Common Name: Tim Turner, Organizational Unit: Product Development, Organization: Subsplash, Locality: Seattle, State/Province: Washington, Country: US(14); Country: IN(7)"
+raw_cert_subject,string,9,9,631,1.0,596,0,1.37,"Common Name: Android, Organizational Unit: Android, Organization: Google Inc., Locality: Mountain View, State/Province: California, Country: US(1164); Common Name: Tim Turner, Organizational Unit: Product Development, Organization: Subsplash, Locality: Seattle, State/Province: Washington, Country: US(14); Country: IN(7)"

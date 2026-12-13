@@ -1,22 +1,22 @@
-# APK Raw Data Folders (Never commit APK datasets)
+# Secrets
+.env
+
+# Datasets & APKs (never commit raw APKs or large CIC CSVs)
 b/
 m/
+APK_Expanded_Dataset/
+datasets/
 *.apk
+*.dex
 
-# Model weights (Large GGUF binaries)
-output/models/
-*.gguf
-
-# Python & Environment Artifacts
+# Generated outputs & logs
+outputs/
+logs/
 __pycache__/
 *.py[cod]
 *$py.class
-*.env
-.venv
-env/
+.pytest_cache/
+.venv/
 venv/
-
-# System / OS Artifacts
+*.egg-info/
 .DS_Store
-Thumbs.db
-

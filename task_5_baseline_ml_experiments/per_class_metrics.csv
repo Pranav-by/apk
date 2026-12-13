@@ -1,0 +1,13 @@
+config,model,benign_specificity,malware_precision,malware_recall,malware_f1,tp,tn,fp,fn
+config_a,Logistic Regression,0.6494,0.6447,0.7903,0.7101,98,100,54,26
+config_a,Decision Tree,0.7273,0.6693,0.6855,0.6773,85,112,42,39
+config_a,Random Forest,0.7403,0.6748,0.6694,0.6721,83,114,40,41
+config_a,HistGradientBoosting (sklearn),0.7727,0.6983,0.6532,0.675,81,119,35,43
+config_a,XGBoost,0.7857,0.713,0.6613,0.6862,82,121,33,42
+config_a,LightGBM,0.7727,0.7009,0.6613,0.6805,82,119,35,42
+config_b,Logistic Regression,0.6299,0.6069,0.7097,0.6543,88,97,57,36
+config_b,Decision Tree,0.5649,0.5533,0.6694,0.6058,83,87,67,41
+config_b,Random Forest,0.7468,0.6609,0.6129,0.636,76,115,39,48
+config_b,HistGradientBoosting (sklearn),0.7597,0.6696,0.6048,0.6356,75,117,37,49
+config_b,XGBoost,0.6753,0.6183,0.6532,0.6353,81,104,50,43
+config_b,LightGBM,0.7468,0.6579,0.6048,0.6303,75,115,39,49

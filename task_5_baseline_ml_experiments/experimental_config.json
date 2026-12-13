@@ -1,0 +1,17 @@
+{
+  "random_seed": 42,
+  "python": "3.12.3",
+  "sklearn": "1.9.1",
+  "xgboost": "3.4.1",
+  "lightgbm": "4.7.0",
+  "shap": "0.54.1",
+  "pandas": "3.0.6",
+  "numpy": "2.5.3",
+  "unavailable_packages": [],
+  "best_model_config_a": "XGBoost",
+  "best_model_config_b": "LightGBM",
+  "best_tree_shap_a": "XGBoost",
+  "best_tree_shap_b": "LightGBM",
+  "config_a_features": 101,
+  "config_b_features": 99
+}
